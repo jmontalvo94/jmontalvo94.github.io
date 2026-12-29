@@ -1,0 +1,70 @@
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/google-sans-flex/index.css";
+@import "@fontsource-variable/google-sans-code/index.css";
+
+/* Dark by default, light for visitors whose system is set to light.
+   --p0..--p5 is the price ramp used by the hero animation, low to high. */
+:root {
+  color-scheme: dark;
+  --bg: #071417;
+  --raised: #0d2024;
+  --ink: #edf4f1;
+  --muted: #93aaa9;
+  --line: #1b3438;
+  --accent: #ff7a59;
+  --link: #8fdccd;
+  --p0: #16383d;
+  --p1: #1d5459;
+  --p2: #2b7d7d;
+  --p3: #4faea3;
+  --p4: #9adccb;
+  --p5: #f6f3e4;
+  --serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+  --sans: "Google Sans Flex Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Google Sans Code Variable", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f5f7f4;
+    --raised: #e6ede9;
+    --ink: #08211f;
+    --muted: #48625f;
+    --line: #cbd8d3;
+    --accent: #c43d1b;
+    --link: #0c6a62;
+    --p0: #c9dcd6;
+    --p1: #a3c8bf;
+    --p2: #6fa9a0;
+    --p3: #3a857e;
+    --p4: #155f5a;
+    --p5: #062e2c;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.028em; }
+h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
+h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.008em; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--accent); color: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { width: min(1200px, 100% - clamp(40px, 8vw, 112px)); margin-inline: auto; }
+.muted { color: var(--muted); }
+.mono { font: 400 13px/1.5 var(--mono); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
