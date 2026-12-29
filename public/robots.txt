@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jmontalvo94.github.io/sitemap-index.xml
